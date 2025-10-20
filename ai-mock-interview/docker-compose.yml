@@ -1,0 +1,17 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: aimock-mysql
+    environment:
+      MYSQL_DATABASE: aimock
+      MYSQL_USER: aimock
+      MYSQL_PASSWORD: aimockpw
+      MYSQL_ROOT_PASSWORD: rootpw
+    ports:
+      - "3306:3306"
+    volumes:
+      - aimock_mysql:/var/lib/mysql
+    command: ["--default-authentication-plugin=mysql_native_password"]
+
+volumes:
+  aimock_mysql:
